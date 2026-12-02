@@ -42,7 +42,7 @@
     <div class="tags">
       {#each categories as category (category._id)}
         <span class="tag is-link is-large">
-          <a href="/todos/category/{category.name}" style="color: white;">
+          <a href="/todos/{category.name}" style="color: white;">
             {category.name}
           </a>
           <button onclick={() => remove(category.name)} class="delete"></button>

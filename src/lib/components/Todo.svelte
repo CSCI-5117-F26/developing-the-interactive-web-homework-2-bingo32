@@ -17,10 +17,10 @@
   <div class="message-header">
     <p>{task.title}</p>
     <div>
-      <a href="/todos/{id}" class="button is-info is-light">Edit</a>
-      <button onclick={() => done(id)} class="button is-info is-light"
-        >Done</button
-      >
+      <a href="/todo/{id}" class="button is-info is-light">Edit</a>
+      <button onclick={() => done(id)} class="button is-info is-light">
+        Done
+      </button>
     </div>
   </div>
   <div class="message-body">{task.summary}</div>
