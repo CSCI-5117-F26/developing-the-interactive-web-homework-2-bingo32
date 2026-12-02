@@ -1,6 +1,5 @@
 <script>
   import Done from "./Done.svelte";
-  import Nav from "../Nav.svelte";
   let { data } = $props();
   let doneList = $derived(data.done);
 </script>
@@ -14,7 +13,8 @@
 </section>
 <div class="columns is-centered">
   <div class="column is-half">
-    <Nav />
-    <Done {doneList} />
+    {#each doneList as task (task._id)}
+      <Done {task} />
+    {/each}
   </div>
 </div>

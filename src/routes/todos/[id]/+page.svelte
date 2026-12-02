@@ -4,13 +4,23 @@
   let { task } = data;
   let id = task._id.$oid;
   let title = $state(task.title);
+  let category = $state(task.category);
   let summary = $state(task.summary);
   let description = $state(task.description);
   async function update() {
     const response = await fetch("/api/update", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, title, summary, description }),
+      body: JSON.stringify({ id, title, category, summary, description }),
+    });
+    const completed = await response.json();
+    if (completed) goto("/todos");
+  }
+  async function done() {
+    const response = await fetch("/api/done", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
     });
     const completed = await response.json();
     if (completed) goto("/todos");
@@ -35,7 +45,9 @@
       <div class="message-header">
         <p>Let's make some changes</p>
         <div>
-          <button class="button is-info is-light" type="submit">Done</button>
+          <button class="button is-info is-light" type="submit" onclick={done}>
+            Done
+          </button>
         </div>
       </div>
       <div class="message-body">
@@ -49,6 +61,19 @@
               name="title"
               required
               bind:value={title}
+            />
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="category">Category</label>
+          <div class="control">
+            <input
+              class="input"
+              type="text"
+              id="category"
+              name="category"
+              required
+              bind:value={category}
             />
           </div>
         </div>
@@ -78,9 +103,9 @@
               bind:value={description}></textarea>
           </div>
         </div>
-        <button class="button is-info submit" onclick={update}
-          >Save Changes</button
-        >
+        <button class="button is-info submit" onclick={update}>
+          Save Changes
+        </button>
       </div>
     </article>
   </div>

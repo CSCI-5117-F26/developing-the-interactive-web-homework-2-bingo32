@@ -1,17 +1,20 @@
 <script>
   import { refreshAll } from "$app/navigation";
+
   let title = $state("");
+  let { category = "" } = $props();
   let summary = $state("");
   let description = $state("");
   async function add() {
     const response = await fetch("/api/add", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, summary, description }),
+      body: JSON.stringify({ title, category, summary, description }),
     });
     const completed = await response.json();
     if (completed) {
       title = "";
+      category = "";
       summary = "";
       description = "";
       await refreshAll();
@@ -38,6 +41,19 @@
           required
           maxlength="40"
           bind:value={title}
+        />
+      </div>
+    </div>
+    <div class="field">
+      <label class="label" for="title">Category</label>
+      <div class="control">
+        <input
+          class="input"
+          type="text"
+          id="category"
+          name="category"
+          maxlength="40"
+          bind:value={category}
         />
       </div>
     </div>
