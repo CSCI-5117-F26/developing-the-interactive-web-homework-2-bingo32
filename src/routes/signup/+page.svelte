@@ -21,7 +21,7 @@
       if (data) {
         goto("/todos");
       } else {
-        alert(error);
+        alert(JSON.stringify(error.message, null, 2));
       }
     } else {
       alert("passwords do not match");
