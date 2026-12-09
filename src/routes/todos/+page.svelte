@@ -17,6 +17,10 @@
     }
   }
   async function add(newCategory) {
+    if (!newCategory) {
+      alert("Please enter a non empy category");
+      return;
+    }
     const response = await fetch("/api/categories/add", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -55,6 +59,7 @@
             bind:value={newCategory}
             type="text"
             placeholder="New Category"
+            required
           />
         </p>
         <p class="control">
