@@ -2,9 +2,10 @@
   import { authClient } from "#lib/auth.client.js";
   import { goto } from "$app/navigation";
   const session = authClient.useSession();
-  if ($session.data) {
-    goto("todos");
-  }
+  // keeps session
+  // if ($session.data) {
+  //   goto("todos");
+  // }
   let email = $state("");
   let pss = $state("");
   async function sign_in() {
@@ -45,6 +46,7 @@
           </div>
         </div>
         <button onclick={sign_in} class="button is-info">Login</button>
+        <a href="/signup" class="button is-info">Sign Up</a>
       </div>
     </article>
   </div>

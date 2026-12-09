@@ -3,9 +3,9 @@
   import { authClient } from "#lib/auth.client.js";
   import { goto } from "$app/navigation";
   const session = authClient.useSession();
-  if ($session.data) {
-    goto("todos");
-  }
+  // if ($session.data) {
+  //   goto("todos");
+  // }
   let name = $state("");
   let email = $state("");
   let pss1 = $state("");
@@ -65,7 +65,7 @@
           </div>
         </div>
         <button onclick={signup} class="button is-info">Signup</button>
-        <a class="button is-info" href="/signin">Login</a>
+        <a class="button is-info" href="/">Login</a>
       </div>
     </article>
   </div>

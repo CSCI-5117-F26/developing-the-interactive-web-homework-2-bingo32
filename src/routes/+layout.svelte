@@ -1,6 +1,7 @@
 <script>
   import favicon from "#lib/assets/favicon.svg";
   let { children } = $props();
+  import { page } from "$app/state";
 </script>
 
 <svelte:head>
@@ -14,6 +15,9 @@
 </svelte:head>
 
 <main>
+  {#if page.route.id !== "/" && page.route.id !== "/signup" && !page.error}
+    <a href="/" class="button is-info">Sign Out</a>
+  {/if}
   {@render children()}
 </main>
 
