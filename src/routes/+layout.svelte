@@ -2,6 +2,13 @@
   import favicon from "#lib/assets/favicon.svg";
   let { children } = $props();
   import { page } from "$app/state";
+  import { goto } from "$app/navigation";
+  import { authClient } from "#lib/auth.client.js"; // adjust to your client path
+
+  async function signout() {
+    await authClient.signOut();
+    await goto("/", { invalidateAll: true });
+  }
 </script>
 
 <svelte:head>
@@ -16,7 +23,7 @@
 
 <main>
   {#if page.route.id !== "/" && page.route.id !== "/signup" && !page.error}
-    <a href="/" class="button is-info">Sign Out</a>
+    <button onclick={signout} class="button is-info">Sign Out</button>
   {/if}
   {@render children()}
 </main>
