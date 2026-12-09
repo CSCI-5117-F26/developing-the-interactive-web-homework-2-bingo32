@@ -1,7 +1,8 @@
 <script>
   import Done from "./Done.svelte";
   let { data } = $props();
-  let doneList = $derived(data.done);
+  let doneList = $derived(data.tasks);
+  let categories = $derived(data.categories);
 </script>
 
 <section class="section">
@@ -13,6 +14,13 @@
 </section>
 <div class="columns is-centered">
   <div class="column is-half">
+    <div class="tags">
+      {#each categories as category (category._id)}
+        <span class="tag is-link is-large">
+          {category.name}
+        </span>
+      {/each}
+    </div>
     {#each doneList as task (task._id)}
       <Done {task} />
     {/each}

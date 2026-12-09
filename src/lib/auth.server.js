@@ -1,12 +1,23 @@
 import { betterAuth } from "better-auth";
-import { mongodbAdapter } from "better-auth/adapters/mongodb";
-import { MongoClient } from "mongodb";
-
-const client = new MongoClient(process.env.DATABASE_URL!);
-const db = client.db();
+import { db, mongo_client } from "#lib/mongo.server.js";
+import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { sveltekitCookies } from "better-auth/svelte-kit";
+import { getRequestEvent } from "$app/server";
 
 export const auth = betterAuth({
-  database: mongodbAdapter(db),
-  baseURL: "http://localhost:3000/",
-  emailAndPassword: { enabled: true },
+  database: mongodbAdapter(db, {
+    client:mongo_client,
+  }),
+  
+  advanced: {
+    database: {
+      joins: true,
+    },
+  },
+
+  plugins: [sveltekitCookies(getRequestEvent)],
+
+  emailAndPassword: { 
+    enabled: true, 
+  }
 });

@@ -64,8 +64,6 @@
         </p>
       </div>
     </div>
-    <br />
-    <br />
     <AddTask />
     <br />
     {#each tasks as task (task._id)}
