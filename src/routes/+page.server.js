@@ -1,4 +1,3 @@
-// src/routes/+page.server.js
 import { redirect } from "@sveltejs/kit";
 import { auth } from "#lib/auth.server.js";
 
