@@ -15,9 +15,11 @@
 <div class="columns is-centered">
   <div class="column is-half">
     <div class="tags">
-      {#each categories as category (category._id)}
+      {#each categories as category (category)}
         <span class="tag is-link is-large">
-          {category.name}
+          <a href="done/{category}" style="color: white;">
+            {category}
+          </a>
         </span>
       {/each}
     </div>

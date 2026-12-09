@@ -21,7 +21,7 @@
       if (data) {
         goto("/todos");
       } else {
-        alert("cannot sign up");
+        alert(error);
       }
     } else {
       alert("passwords do not match");

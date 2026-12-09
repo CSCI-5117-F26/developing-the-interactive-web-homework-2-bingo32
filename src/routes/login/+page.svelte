@@ -1,4 +1,24 @@
 <script>
+  import { authClient } from "#lib/auth.client.js";
+  import { goto } from "$app/navigation";
+  const session = authClient.useSession();
+  if ($session.data) {
+    goto("todos");
+  }
+  let email = $state("");
+  let pss = $state("");
+  async function sign_in() {
+    const res = await authClient.signIn.email({
+      email,
+      password: pss,
+    });
+    console.log(res);
+    if (res.data) {
+      goto("/todos");
+    } else {
+      alert("Login Failed");
+    }
+  }
 </script>
 
 <section class="section">
@@ -15,16 +35,16 @@
         <div class="field">
           <label class="label">Email</label>
           <div class="control">
-            <input class="input" type="text" />
+            <input class="input" type="text" bind:value={email} />
           </div>
         </div>
         <div class="field">
           <label class="label">Password</label>
           <div class="control">
-            <input class="input" type="password" />
+            <input class="input" type="password" bind:value={pss} />
           </div>
         </div>
-        <button class="button is-info">Login</button>
+        <button onclick={sign_in} class="button is-info">Login</button>
       </div>
     </article>
   </div>
